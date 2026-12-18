@@ -1,11 +1,11 @@
-# Abdominal pain, Western diet and *Desulfovibrio* in IBS-C and IBS-D — analysis code
+# Western diet, gut microbiota and abdominal pain in IBS-C and IBS-D (pilot study) — analysis code
 
 Analysis code for the manuscript:
 
-> **Abdominal Pain Is Associated With Western Diet and *Desulfovibrio* in Constipation- but Not Diarrhea-predominant Irritable Bowel Syndrome**
-> Candrea AR, Gavrilaș LI, Mocan A, Lázaro Á, Bogi B, Crișan G. *Journal of Neurogastroenterology and Motility* (submitted).
+> **Western diet, gut microbiota and abdominal pain in constipation- versus diarrhea-predominant irritable bowel syndrome: a pilot study focusing on *Desulfovibrio***
+> Candrea AR, Gavrilaș LI, Mocan A, Lázaro Á, Kesmarki BR, Crișan G. *Journal of Gastrointestinal and Liver Diseases* (submitted).
 
-Retrospective cross-sectional study of adults with irritable bowel syndrome (IBS) who underwent gut microbiota
+Retrospective, single-centre, cross-sectional pilot study of adults with irritable bowel syndrome (IBS) who underwent gut microbiota
 analysis at a nutrition and dietetics clinic in Cluj-Napoca, Romania (May 2021 – October 2026):
 64 patients analysed, 35 with constipation-predominant IBS (IBS-C) and 29 with diarrhea-predominant IBS (IBS-D).
 Gut microbiota data are relative abundances from a laboratory 16S rRNA-based targeted panel (raw reads not available).
@@ -20,7 +20,7 @@ corresponding author on reasonable request. Place it at `data/PUBLIC_FINAL_Baza_
 Rscript run_all.R data/<database>.xlsx
 python3 figure1/make_fig1_pptx.py          # Figure 1 (flow diagram, editable PowerPoint)
 ```
-Outputs: `output/*.csv` (every result table), `tables/` (Table 1–2 values, Supplementary Tables 1–7),
+Outputs: `output/*.csv` (every result table), `tables/` (Table I–II values, Supplementary Tables; see below),
 `figures/` (Figures 2–7 as TIFF 600 dpi, PNG and vector PDF).
 Editable PowerPoint versions of Figures 2–7: run the figure scripts in R with
 `options(fig.pptx = TRUE, fig.font = "Arial")`.
@@ -50,7 +50,29 @@ Editable PowerPoint versions of Figures 2–7: run the figure scripts in R with
 Adjusted models include age, sex, body mass index and proton pump inhibitor use (12 months preceding the clinical
 assessment); heteroscedasticity-consistent (HC3) standard errors; Benjamini–Hochberg false discovery rate within
 analysis families (*q* < 0.10). Ordinal dietary scores are analysed as ranks. Random seed 20261031.
-Full details are given in the manuscript (Materials and Methods).
+The diet–*Desulfovibrio*–symptom analyses were conducted post hoc, after the between-subtype difference in
+*Desulfovibrio* had been observed; all analyses are exploratory. Full details are given in the manuscript (Methods).
+
+## Supplementary Tables: correspondence with the published supplement
+The scripts `15_supp_tables.R` and `16_build_supp_docx.js` generate Supplementary Tables 1–7 (with parts A–C).
+In the submitted supplement, each part is a separate table, numbered I–XIV:
+
+| Script output | Supplementary Table | Content |
+|---|---|---|
+| 1A | I | Alpha diversity |
+| 1B | II | Beta diversity |
+| 1C | III | Faecal pH and Firmicutes/Bacteroidetes ratio |
+| 2A | IV | Differential abundance |
+| 2B | V | Sensitivity analyses for *Desulfovibrio* |
+| 3 | VI | Key taxa and IBS symptoms |
+| 4 | VII | Dietary exposures, *Desulfovibrio* and symptoms |
+| 5B | VIII | Mediation analysis |
+| 5C | IX | E-values |
+| 5A | X | Linear models on the original scales |
+| 6 | XI | Clinical, lifestyle and dietary factors and composition (PERMANOVA) |
+| 7A | XII | *Methanobrevibacter* spp. |
+| 7B | XIII | Anxiety disorder: diversity and composition |
+| 7C | XIV | Anxiety disorder: differential abundance |
 
 **Mediation results.** The causal mediation estimates (bootstrap, 5000 resamples) reported in the manuscript are stored
 in `output/mediation_cache.rds` (summary estimates only, no patient-level data); `11_main_analyses.R` reads them from
